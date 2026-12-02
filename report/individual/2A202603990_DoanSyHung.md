@@ -4,7 +4,7 @@
 
 - Họ và tên: Đoàn Sỹ Hưng
 - MSSV: 2A202603990
-- Link repo và commit code đã chạy: https://github.com/hgmdz1210/K5-L3B-Track3-Day18-DoanSyHung-2A202603990-MemorySystems4Agent. Commit gốc trước khi làm bài là `fab9df1`; các log trong `lab/results/` được chạy từ code trong commit nộp bài (commit hash: _[điền sau khi `git commit`]_).
+- Link repo và commit code đã chạy: https://github.com/hgmdz1210/K5-L3B-Track3-Day18-DoanSyHung-2A202603990-MemorySystems4Agent. Commit gốc trước khi làm bài là `fab9df1`; các log trong `lab/results/` được chạy từ code trong commit nộp bài (commit hash: `346a6568a0422d39e5322c3c88fa24bd5522316d`).
 - Môi trường: Windows 11, Python 3.12.10, venv `.venv`, chỉ cài `lab/config/requirements.txt` (pytest 8.4.2, python-dotenv 1.0.1, tabulate 0.9.0). Không dùng API key.
 - Lệnh chạy (từ root):
 
