@@ -1,0 +1,70 @@
+## Live vs offline — provider=openai, model=gpt-4o-mini (không in API key)
+
+### Standard — offline (0.4s)
+| Agent    | Agent tokens only   | Prompt tokens processed   | Cross-session recall   | Response quality   | Memory growth (bytes)   | Compactions   |
+|----------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Baseline | 2766                | 14470                     | 0.000                  | 1.00               | 0                       | 0             |
+| Advanced | 2662                | 27199                     | 1.000                  | 5.00               | 847                     | 0             |
+
+### Standard — live (470.5s)
+| Agent    | Agent tokens only   | Prompt tokens processed   | Cross-session recall   | Response quality   | Memory growth (bytes)   | Compactions   |
+|----------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Baseline | 7918                | 46200                     | 0.071                  | 1.77               | 0                       | 0             |
+| Advanced | 12906               | 62788                     | 0.964                  | 4.95               | 847                     | 39            |
+
+[Baseline] Q: Mình tên gì và đồ uống yêu thích là gì?
+A: Xin lỗi, nhưng mình không biết tên của bạn và đồ uống yêu thích của bạn là gì. Bạn có thể chia sẻ với mình không?
+
+[Baseline] Q: Nhắc lại style trả lời mình thích và đồ uống yêu thích của mình.
+A: Xin lỗi, nhưng tôi không có thông tin về sở thích của bạn. Bạn có thể chia sẻ lại để tôi giúp bạn tốt hơn!
+
+[Baseline] Q: Tên mình là gì và mình thích kiểu trả lời như thế nào?
+A: Xin lỗi, nhưng tôi không biết tên của bạn và sở thích của bạn về kiểu trả lời. Bạn có thể cho tôi biết thêm thông tin không?
+
+[Advanced] Q: Mình tên gì và đồ uống yêu thích là gì?
+A: Bạn tên là DũngCT và đồ uống yêu thích của bạn là cà phê sữa đá.
+
+[Advanced] Q: Nhắc lại style trả lời mình thích và đồ uống yêu thích của mình.
+A: - **Style trả lời mong muốn**: rõ ý; bullet; có ví dụ thực tế; ngắn gọn
+- **Đồ uống yêu thích**: cà phê sữa đá
+
+[Advanced] Q: Tên mình là gì và mình thích kiểu trả lời như thế nào?
+A: Tên bạn là DũngCT và bạn thích kiểu trả lời rõ ý, có bullet, ví dụ thực tế và ngắn gọn.
+
+### Long-Context Stress — offline (0.2s)
+| Agent    | Agent tokens only   | Prompt tokens processed   | Cross-session recall   | Response quality   | Memory growth (bytes)   | Compactions   |
+|----------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Baseline | 2639                | 22224                     | 0.000                  | 1.00               | 0                       | 0             |
+| Advanced | 2720                | 9630                      | 1.000                  | 5.00               | 597                     | 8             |
+
+### Long-Context Stress — live (132.8s)
+| Agent    | Agent tokens only   | Prompt tokens processed   | Cross-session recall   | Response quality   | Memory growth (bytes)   | Compactions   |
+|----------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Baseline | 5772                | 48791                     | 0.000                  | 2.00               | 0                       | 0             |
+| Advanced | 5222                | 15739                     | 1.000                  | 5.00               | 597                     | 28            |
+
+[Baseline] Q: Sang thread mới rồi, nhắc lại giúp mình tên, nghề nghiệp hiện tại, nơi ở hiện tại và style trả lời mình thích.
+A: Xin lỗi, nhưng mình không thể nhớ thông tin từ các cuộc trò chuyện trước. Bạn có thể cung cấp lại thông tin để mình hỗ trợ tốt hơn không?
+
+[Baseline] Q: Nếu ai đó nhắc Huế, Hà Nội hay product manager, đâu mới là nghề nghiệp và nơi ở hiện tại của mình?
+A: Nếu ai đó nhắc đến Huế, Hà Nội hay product manager, có thể bạn đang sống ở Hà Nội và làm nghề product manager.
+
+[Baseline] Q: Nhắc lại giúp mình tên và style trả lời mình thích trong stress test này.
+A: Bạn thích tên là "Trợ lý tiếng Việt" và style trả lời ngắn gọn, đúng sự thật.
+
+[Advanced] Q: Sang thread mới rồi, nhắc lại giúp mình tên, nghề nghiệp hiện tại, nơi ở hiện tại và style trả lời mình thích.
+A: - **Tên**: DũngCT Stress
+- **Nghề nghiệp hiện tại**: MLOps engineer
+- **Nơi ở hiện tại**: Đà Nẵng
+- **Style trả lời mong muốn**: có cấu trúc; nhấn trade-off; 3 bullet; ngắn gọn; có ví dụ thực tế
+
+[Advanced] Q: Nếu ai đó nhắc Huế, Hà Nội hay product manager, đâu mới là nghề nghiệp và nơi ở hiện tại của mình?
+A: - Nghề nghiệp hiện tại của bạn là MLOps engineer.
+- Nơi ở hiện tại của bạn là Đà Nẵng.
+- Huế và Hà Nội không phải là nơi ở của bạn, và product manager không phải là nghề nghiệp của bạn.
+
+[Advanced] Q: Nhắc lại giúp mình tên và style trả lời mình thích trong stress test này.
+A: - Tên: DũngCT Stress
+- Style trả lời mong muốn: có cấu trúc; nhấn trade-off; 3 bullet; ngắn gọn; có ví dụ thực tế.
+
+Ghi chú: ở live, Prompt tokens processed lấy từ usage_metadata của provider nếu có, nên không cùng thang với estimator offline.

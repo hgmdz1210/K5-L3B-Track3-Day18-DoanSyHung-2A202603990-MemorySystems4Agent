@@ -1,0 +1,55 @@
+## Bonus B1 — Confidence threshold (before/after)
+Suite ngoài dataset: 2 conversation · 7 lượt · 2 câu recall; ngưỡng mặc định = 0.7
+| threshold | bonus recall | stale-fact rate | bonus memory (bytes) | standard recall |
+|---|---|---|---|---|
+| 0.00 | 0.500 | 0.50 | 308 | 1.000 |
+| 0.70 | 1.000 | 0.00 | 308 | 1.000 |
+
+[threshold=0.00] Q: Hiện tại mình sống ở đâu và làm nghề gì?
+- Nơi ở hiện tại: Đà Lạt
+- Nghề nghiệp hiện tại: product manager
+
+[threshold=0.00] Q: Giờ mình sống ở đâu?
+- Nơi ở hiện tại: Hải Phòng
+
+[threshold=0.70] Q: Hiện tại mình sống ở đâu và làm nghề gì?
+- Nơi ở hiện tại: Cần Thơ
+- Nghề nghiệp hiện tại: data analyst
+
+[threshold=0.70] Q: Giờ mình sống ở đâu?
+- Nơi ở hiện tại: Hải Phòng
+
+## Bonus B2 — Memory decay (logical clock = số lượt của user)
+Suite ngoài dataset: 2 conversation · 23 lượt · 2 câu recall; name được pin (không decay)
+| half-life (lượt) | decay-suite recall | standard recall | stress recall |
+|---|---|---|---|
+| off | 1.000 | 1.000 | 1.000 |
+| 50 | 1.000 | 0.964 | 1.000 |
+| 3 | 0.750 | 0.607 | 1.000 |
+
+[half-life=off] b2-unconfirmed Q: Mình tên gì, đang sống ở đâu và làm nghề gì?
+- Tên: Bảo Ngọc
+- Nơi ở hiện tại: Vũng Tàu
+- Nghề nghiệp hiện tại: data engineer
+
+[half-life=off] b2-reconfirmed Q: Mình đang sống ở đâu và làm nghề gì?
+- Nơi ở hiện tại: Vũng Tàu
+- Nghề nghiệp hiện tại: data engineer
+
+[half-life=50] b2-unconfirmed Q: Mình tên gì, đang sống ở đâu và làm nghề gì?
+- Tên: Bảo Ngọc
+- Nơi ở hiện tại: Vũng Tàu
+- Nghề nghiệp hiện tại: data engineer
+
+[half-life=50] b2-reconfirmed Q: Mình đang sống ở đâu và làm nghề gì?
+- Nơi ở hiện tại: Vũng Tàu
+- Nghề nghiệp hiện tại: data engineer
+
+[half-life=3] b2-unconfirmed Q: Mình tên gì, đang sống ở đâu và làm nghề gì?
+- Tên: Bảo Ngọc
+- Nơi ở hiện tại: mình chưa có thông tin.
+- Nghề nghiệp hiện tại: mình chưa có thông tin.
+
+[half-life=3] b2-reconfirmed Q: Mình đang sống ở đâu và làm nghề gì?
+- Nơi ở hiện tại: Vũng Tàu
+- Nghề nghiệp hiện tại: data engineer

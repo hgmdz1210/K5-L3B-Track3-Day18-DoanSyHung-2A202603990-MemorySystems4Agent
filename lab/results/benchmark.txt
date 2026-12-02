@@ -1,0 +1,16 @@
+# Day18 Track3 — Memory benchmark (offline, deterministic)
+compact_threshold_tokens=600, compact_keep_messages=4, confidence_threshold=0.7; estimator = ceil(len(NFC text)/4)
+
+## Standard (10 conversation · 101 lượt · 14 câu recall)
+
+| Agent    | Agent tokens only   | Prompt tokens processed   | Cross-session recall   | Response quality   | Memory growth (bytes)   | Compactions   |
+|----------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Baseline | 2766                | 14470                     | 0.000                  | 1.00               | 0                       | 0             |
+| Advanced | 2662                | 27199                     | 1.000                  | 5.00               | 847                     | 0             |
+
+## Long-Context Stress (1 conversation · 16 lượt · 3 câu recall)
+
+| Agent    | Agent tokens only   | Prompt tokens processed   | Cross-session recall   | Response quality   | Memory growth (bytes)   | Compactions   |
+|----------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Baseline | 2639                | 22224                     | 0.000                  | 1.00               | 0                       | 0             |
+| Advanced | 2720                | 9630                      | 1.000                  | 5.00               | 597                     | 8             |
